@@ -1,0 +1,48 @@
+---
+# Users to be appended to the docker group
+docker_users:
+  - deploy
+
+# Standalone docker-compose binary version (GitHub release tag)
+docker_compose_version: "v2.29.7"
+
+# Whether to install the standalone docker-compose binary in addition
+# to the docker-compose-plugin (v2 syntax `docker compose`)
+install_standalone_compose: true
+
+# Docker edition: ce (Community) or ee (Enterprise)
+docker_edition: ce
+
+# Packages installed on every supported distribution
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin
+
+# Debian/Ubuntu APT repository configuration
+docker_apt_gpg_key: "https://download.docker.com/linux/{{ ansible_distribution | lower }}/gpg"
+docker_apt_repo: >-
+  deb [arch={{ docker_apt_arch }} signed-by=/etc/apt/keyrings/docker.asc]
+  https://download.docker.com/linux/{{ ansible_distribution | lower }}
+  {{ ansible_distribution_release }} stable
+
+# Architecture mapping for the APT repo line
+docker_apt_arch_map:
+  x86_64: amd64
+  aarch64: arm64
+  armv7l: armhf
+docker_apt_arch: "{{ docker_apt_arch_map[ansible_architecture] | default('amd64') }}"
+
+# RedHat/CentOS/Rocky YUM repository base URL
+docker_yum_repo_baseurl: "https://download.docker.com/linux/centos/{{ ansible_distribution_major_version }}/$basearch/stable"
+docker_yum_gpg_key: "https://download.docker.com/linux/centos/gpg"
+
+# Contents rendered into /etc/docker/daemon.json
+docker_daemon_options:
+  log-driver: json-file
+  log-opts:
+    max-size: "10m"
+    max-file: "3"
+  storage-driver: overlay2

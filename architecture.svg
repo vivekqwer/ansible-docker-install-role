@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <rect x="0" y="0" width="700" height="450" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#2F4F6F">Ansible Docker Install Role - Fleet Architecture</text>
+
+  <!-- Control Node -->
+  <rect x="40" y="80" width="180" height="90" rx="8" fill="#2F4F6F"/>
+  <text x="130" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Ansible Control Node</text>
+  <text x="130" y="138" text-anchor="middle" font-size="12" fill="#ffffff">playbook.yml + role docker</text>
+  <text x="130" y="156" text-anchor="middle" font-size="12" fill="#ffffff">inventory.ini</text>
+
+  <!-- SSH arrow -->
+  <line x1="220" y1="125" x2="340" y2="125" stroke="#EE0000" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="280" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#EE0000">SSH</text>
+
+  <!-- Fleet container -->
+  <rect x="350" y="70" width="320" height="320" rx="10" fill="none" stroke="#2F4F6F" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="510" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#2F4F6F">Docker Hosts Fleet (dockerhosts)</text>
+
+  <!-- Host boxes -->
+  <g>
+    <rect x="370" y="105" width="280" height="80" rx="6" fill="#ffffff" stroke="#2F4F6F" stroke-width="1.5"/>
+    <text x="385" y="125" font-size="13" font-weight="bold" fill="#EE0000">Host1</text>
+    <text x="385" y="143" font-size="11" fill="#2F4F6F">Docker Engine + compose plugin</text>
+    <text x="385" y="159" font-size="11" fill="#2F4F6F">docker group users (deploy)</text>
+    <text x="385" y="175" font-size="11" fill="#2F4F6F">/etc/docker/daemon.json</text>
+  </g>
+  <g>
+    <rect x="370" y="195" width="280" height="80" rx="6" fill="#ffffff" stroke="#2F4F6F" stroke-width="1.5"/>
+    <text x="385" y="215" font-size="13" font-weight="bold" fill="#EE0000">Host2</text>
+    <text x="385" y="233" font-size="11" fill="#2F4F6F">Docker Engine + compose plugin</text>
+    <text x="385" y="249" font-size="11" fill="#2F4F6F">docker group users (deploy)</text>
+    <text x="385" y="265" font-size="11" fill="#2F4F6F">/etc/docker/daemon.json</text>
+  </g>
+  <g>
+    <rect x="370" y="285" width="280" height="80" rx="6" fill="#ffffff" stroke="#2F4F6F" stroke-width="1.5"/>
+    <text x="385" y="305" font-size="13" font-weight="bold" fill="#EE0000">Host3</text>
+    <text x="385" y="323" font-size="11" fill="#2F4F6F">Docker Engine + compose plugin</text>
+    <text x="385" y="339" font-size="11" fill="#2F4F6F">docker group users (deploy)</text>
+    <text x="385" y="355" font-size="11" fill="#2F4F6F">/etc/docker/daemon.json</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="40" y="370" width="270" height="60" rx="6" fill="#ffffff" stroke="#2F4F6F" stroke-width="1"/>
+  <text x="50" y="388" font-size="12" font-weight="bold" fill="#2F4F6F">Legend</text>
+  <rect x="50" y="397" width="16" height="12" fill="#2F4F6F"/>
+  <text x="72" y="407" font-size="11" fill="#2F4F6F">Control plane</text>
+  <line x1="170" y1="403" x2="200" y2="403" stroke="#EE0000" stroke-width="2.5"/>
+  <text x="206" y="407" font-size="11" fill="#2F4F6F">SSH (idempotent runs)</text>
+  <rect x="50" y="414" width="16" height="12" fill="#ffffff" stroke="#2F4F6F"/>
+  <text x="72" y="424" font-size="11" fill="#2F4F6F">Managed Docker host</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#EE0000"/>
+    </marker>
+  </defs>
+</svg>

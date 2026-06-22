@@ -1,0 +1,14 @@
+---
+- name: Install and configure Docker across the fleet
+  hosts: dockerhosts
+  become: true
+  gather_facts: true
+
+  vars:
+    docker_users:
+      - deploy
+    docker_compose_version: "v2.29.7"
+    install_standalone_compose: true
+
+  roles:
+    - role: docker
